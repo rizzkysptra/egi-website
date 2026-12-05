@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EGI (Eco Green Industrial) — Smart Work, Green Environment</title>
+<meta name="description" content="EGI: program penghijauan dan biopori kawasan industri Cikarang dengan studi kasus PT Yoshino Indonesia.">
+<!--
+  CARA DEPLOY (GitHub + Vercel):
+  1. Letakkan folder "assets/" SEJAJAR dengan index.html di root repository, contoh:
+       /index.html
+       /assets/logo-egi.png
+       /assets/yoshino-kunjungan-1.jpg
+       /assets/yoshino-penanaman-1.jpg
+       /assets/yoshino-penanaman-2.jpg
+       /assets/yoshino-kunjungan-2.jpg
+  2. Push ke GitHub, lalu impor repository di Vercel (Framework: Other, tanpa build command).
+  Jika gambar belum diunggah, tampil placeholder otomatis.
+-->
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0F3D4C;--ink:#0A2E36;--leaf:#15803D;--teal:#0D9488;--mint:#F0FDFA;--bg:#F8FAFC;--line:#D6E4E4}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.2rem;border-radius:10px;font-weight:700;font-size:.9rem;transition:background .2s}
+.btn-p{background:var(--leaf);color:#fff}.btn-p:hover{background:#166534}
+.btn-o{border:1.5px solid var(--deep);color:var(--deep)}.btn-o:hover{background:var(--mint)}
+.grad{background:linear-gradient(135deg,var(--deep),var(--teal) 70%,var(--leaf))}
+h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;line-height:1.2;letter-spacing:-.01em}
+.sec{padding:4.5rem 1.25rem;max-width:1120px;margin:auto}
+.lead{color:#3f5f66;max-width:62ch;line-height:1.7}
+input,select{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;background:#fff;width:100%;font-size:.9rem}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.badge{font-size:.72rem;font-weight:700;padding:.2rem .6rem;border-radius:99px;cursor:pointer;border:0}
+.s-ok{background:#DCFCE7;color:#166534}.s-warn{background:#FEF3C7;color:#92400E}.s-new{background:#ECFCCB;color:#3f6212}
+.ph{background:linear-gradient(135deg,#CCFBF1,#E0F2FE);color:var(--deep);display:flex;align-items:center;justify-content:center;text-align:center;font-size:.8rem;padding:1rem;width:100%;height:100%;min-height:180px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b" style="border-color:var(--line)">
+  <nav class="max-w-[1120px] mx-auto px-5 h-16 flex items-center justify-between gap-4">
+    <a href="#beranda" class="flex items-center gap-2 font-extrabold" style="color:var(--deep)">
+      <img src="./assets/logo-egi.png" alt="Logo EGI" class="h-9 w-9 object-contain" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <span class="grad h-9 w-9 rounded-lg text-white items-center justify-center text-xs" style="display:none">EGI</span>
+      <span>EGI</span>
+    </a>
+    <div class="hidden lg:flex gap-6 text-sm font-semibold" style="color:#3f5f66">
+      <a href="#urgensi">Urgensi &amp; Tahapan</a><a href="#solusi">Solusi</a><a href="#studi-kasus">Studi Kasus</a><a href="#galeri">Galeri</a><a href="#tim">Tim</a>
+    </div>
+    <a href="#tracker" class="btn btn-p">EGI Tracker</a>
+  </nav>
+</header>
+
+<main>
+<!-- HERO -->
+<section id="beranda" class="grad text-white">
+  <div class="max-w-[1120px] mx-auto px-5 py-16 lg:py-24 grid lg:grid-cols-2 gap-10 items-center">
+    <div>
+      <p class="font-semibold text-teal-100 mb-3">Engineering Nature · Kawasan Industri Cikarang</p>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08]">Smart Work,<br>Green Environment</h1>
+      <p class="mt-5 text-lg text-teal-50 max-w-[52ch] leading-relaxed">EGI (Eco Green Industrial) memadukan penghijauan, lubang resapan biopori, dan komunikasi partisipatif agar kawasan industri bekerja cerdas sekaligus tetap hijau.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#tracker" class="btn bg-white" style="color:var(--deep)">Jelajahi EGI Tracker</a>
+        <a href="#studi-kasus" class="btn border-2 border-white/70 text-white hover:bg-white/10">Studi Kasus PT Yoshino</a>
+      </div>
+    </div>
+    <div class="rounded-2xl bg-white/10 border border-white/20 p-6 backdrop-blur">
+      <p class="font-bold mb-4">Ringkasan dampak pilot project</p>
+      <div class="grid grid-cols-2 gap-3 text-center">
+        <div class="bg-white/10 rounded-xl p-4"><div class="text-3xl font-extrabold" id="heroTotal">–</div><div class="text-sm text-teal-100">titik terpantau</div></div>
+        <div class="bg-white/10 rounded-xl p-4"><div class="text-3xl font-extrabold">10–20%</div><div class="text-sm text-teal-100">kewajiban RTH lahan</div></div>
+        <div class="bg-white/10 rounded-xl p-4"><div class="text-3xl font-extrabold">~15%</div><div class="text-sm text-teal-100">material papan NG didaur ulang</div></div>
+        <div class="bg-white/10 rounded-xl p-4"><div class="text-3xl font-extrabold">2018</div><div class="text-sm text-teal-100">penghijauan mulai berjalan</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- URGENSI & TAHAPAN -->
+<section id="urgensi" class="sec">
+  <h2>Mengapa kawasan industri Cikarang perlu EGI</h2>
+  <p class="lead mt-3">Padatnya bangunan dan aktivitas produksi menimbulkan empat tantangan ekologis yang saling berkaitan.</p>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+    <div class="card p-5"><h3 class="font-bold">Suhu mikro tinggi</h3><p class="text-sm mt-2 lead">Permukaan beton dan atap logam memantulkan panas; tajuk pohon menurunkannya.</p></div>
+    <div class="card p-5"><h3 class="font-bold">Genangan air hujan</h3><p class="text-sm mt-2 lead">Lahan tertutup membuat air sulit meresap ke dalam tanah.</p></div>
+    <div class="card p-5"><h3 class="font-bold">Debu dan polutan</h3><p class="text-sm mt-2 lead">Partikel halus dari bahan baku dan lalu lintas truk perlu ditahan vegetasi.</p></div>
+    <div class="card p-5"><h3 class="font-bold">Sampah organik dedaunan</h3><p class="text-sm mt-2 lead">Daun gugur dapat diolah menjadi kompos di dalam biopori.</p></div>
+  </div>
+  <h2 class="mt-16">Enam tahapan pelaksanaan EGI</h2>
+  <ol class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
+    <li class="card p-5"><b class="text-teal-700">Tahap 1</b><p class="font-bold mt-1">Persiapan &amp; pemetaan lokasi</p><p class="text-sm lead mt-1">Menentukan titik tanam dan titik biopori yang sesuai.</p></li>
+    <li class="card p-5"><b class="text-teal-700">Tahap 2</b><p class="font-bold mt-1">Sosialisasi &amp; komunikasi partisipatif</p><p class="text-sm lead mt-1">Melibatkan karyawan dan warga dengan pendekatan Difusi Inovasi.</p></li>
+    <li class="card p-5"><b class="text-teal-700">Tahap 3</b><p class="font-bold mt-1">Implementasi fisik</p><p class="text-sm lead mt-1">Penanaman pohon dan pembuatan lubang resapan biopori.</p></li>
+    <li class="card p-5"><b class="text-teal-700">Tahap 4</b><p class="font-bold mt-1">Pencatatan &amp; pemantauan digital</p><p class="text-sm lead mt-1">Setiap titik dicatat di EGI Tracker.</p></li>
+    <li class="card p-5"><b class="text-teal-700">Tahap 5</b><p class="font-bold mt-1">Pemeliharaan rutin &amp; pengolahan organik</p><p class="text-sm lead mt-1">Menyiram, memeriksa kesuburan, dan mengisi biopori dengan dedaunan.</p></li>
+    <li class="card p-5"><b class="text-teal-700">Tahap 6</b><p class="font-bold mt-1">Evaluasi &amp; publikasi keberlanjutan</p><p class="text-sm lead mt-1">Melaporkan capaian kepada pemangku kepentingan.</p></li>
+  </ol>
+</section>
+
+<!-- SOLUSI -->
+<section id="solusi" style="background:var(--mint)">
+  <div class="sec">
+    <h2>Solusi terpadu: Green Belt dan Biopori</h2>
+    <div class="grid md:grid-cols-2 gap-5 mt-8">
+      <div class="card p-6"><h3 class="font-bold text-lg">Penghijauan / Green Belt</h3><p class="lead mt-2 text-sm">Barisan pohon pelindung dan peneduh menahan debu yang lolos dari alat penyedot, meredam kebisingan, dan menyejukkan area pabrik.</p></div>
+      <div class="card p-6"><h3 class="font-bold text-lg">Lubang Resapan Biopori (LRB)</h3><p class="lead mt-2 text-sm">Diameter 10–30 cm, kedalaman 80–100 cm. Diisi sampah organik dedaunan yang berubah menjadi kompos sambil menyerap air hujan.</p></div>
+    </div>
+    <div class="card p-6 mt-5">
+      <h3 class="font-bold">Panduan praktis untuk karyawan dan warga</h3>
+      <ul class="list-disc pl-5 mt-3 space-y-1 text-sm lead">
+        <li>Pilih lahan terbuka yang sering tergenang dan jauh dari fondasi bangunan.</li>
+        <li>Buat lubang bor 10–30 cm sedalam 80–100 cm, lalu padatkan tepinya.</li>
+        <li>Isi dengan dedaunan dan sampah organik; tambahkan saat volume menyusut.</li>
+        <li>Panen kompos secara berkala dan catat kondisi titik di EGI Tracker.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- STUDI KASUS -->
+<section id="studi-kasus" class="sec">
+  <h2>Studi kasus pilot project: PT Yoshino Indonesia</h2>
+  <p class="lead mt-3">Produsen papan gipsum di kawasan GIIC Cikarang. Data berikut bersumber dari wawancara bersama perwakilan HRD perusahaan (Mbak Lina) oleh mahasiswa Ilmu Komunikasi UBSI.</p>
+  <div class="grid md:grid-cols-2 gap-5 mt-8">
+    <div class="card p-6"><h3 class="font-bold">Kepatuhan regulasi dan standar</h3>
+      <ul class="list-disc pl-5 mt-2 space-y-1 text-sm lead">
+        <li>RTH 10–20% dari luas lahan sesuai UU No. 6 Tahun 2023 dan PP No. 20 Tahun 2024 (syarat SLF).</li>
+        <li>ISO 14001:2015 Klausul 6.2 tentang sasaran lingkungan, dari penanaman hingga perawatan.</li>
+        <li>Laporan RKL-RPL setiap semester berisi hasil uji udara, air, limbah, dan emisi kendaraan.</li>
+      </ul></div>
+    <div class="card p-6"><h3 class="font-bold">Pengendalian risiko dari hulu</h3>
+      <ul class="list-disc pl-5 mt-2 space-y-1 text-sm lead">
+        <li><i>Dust collector</i> menyedot debu gipsum alami di area bahan baku.</li>
+        <li>Papan rusak/NG didaur ulang (sekitar 15% material); cairan <i>mixing/seikei</i> dialirkan lewat <i>gutter</i> untuk dipakai kembali.</li>
+        <li>Vegetasi menjadi <i>green belt</i> peredam debu dan kebisingan.</li>
+      </ul></div>
+    <div class="card p-6"><h3 class="font-bold">Manajemen krisis yang transparan</h3>
+      <p class="text-sm lead mt-2">Warga di belakang pabrik sempat cemas melihat kepulan asap putih. Perusahaan berkoordinasi dengan pengelola kawasan dan menunjukkan hasil uji laboratorium bersama DLH dan Kemenkes. Hasilnya: asap tersebut adalah uap air dari pembakaran gipsum, bukan polusi, dan uji kualitas udara menunjukkan tidak ada polutan berbahaya.</p></div>
+    <div class="card p-6"><h3 class="font-bold">Internalisasi budaya</h3>
+      <ul class="list-disc pl-5 mt-2 space-y-1 text-sm lead">
+        <li>“Senin Bersih”: membersihkan area sambil memantau pepohonan.</li>
+        <li>Budaya 5S/5R (Ringkas, Rapi, Resik, Rawat, Rajin) dan pemilahan sampah B3, plastik, dedaunan.</li>
+        <li>Safety Patrol bersama tim HSE, dengan pelatihan ulang bagi yang belum patuh.</li>
+      </ul></div>
+  </div>
+  <div class="card p-6 mt-5"><h3 class="font-bold">Strategi PR dan CSR</h3>
+    <p class="text-sm lead mt-2">Sertifikat <b>Green Label</b> ditampilkan di situs web dan brosur; tim sales mengomunikasikan produk berbahan daur ulang kepada klien; perusahaan memberi edukasi pemasangan papan gipsum kepada tukang bangunan; dan rutin ikut penanaman pohon bersama pengelola GIIC, perusahaan tenant, dan warga desa sekitar.</p></div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-5 text-sm">
+    <div class="card p-4"><b>Manajemen</b><p class="lead mt-1">Menetapkan target dan memastikan kepatuhan.</p></div>
+    <div class="card p-4"><b>Karyawan</b><p class="lead mt-1">Menanam, merawat, dan memilah sampah.</p></div>
+    <div class="card p-4"><b>Pengelola kawasan</b><p class="lead mt-1">Mengoordinasikan acara dan pengolahan limbah domestik.</p></div>
+    <div class="card p-4"><b>Masyarakat</b><p class="lead mt-1">Mitra dialog dan penerima manfaat lingkungan.</p></div>
+  </div>
+</section>
+
+<!-- TRACKER -->
+<section id="tracker" style="background:var(--mint)">
+  <div class="sec">
+    <h2>EGI Tracker</h2>
+    <p class="lead mt-3">Pantau titik penghijauan dan biopori. Data dummy awal berada di area PT Yoshino Indonesia, GIIC Cikarang, dan tersimpan di peramban Anda (localStorage).</p>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8" id="kpi"></div>
+    <div class="flex flex-wrap gap-3 mt-6 items-center">
+      <select id="fType" class="!w-auto" aria-label="Filter tipe"><option value="all">Semua</option><option value="green">Penghijauan / Green Belt</option><option value="lrb">Biopori / LRB</option></select>
+      <input id="fSearch" type="search" placeholder="Cari nama atau lokasi titik…" class="!w-auto flex-1 min-w-[200px]" aria-label="Cari titik">
+      <button id="reset" class="btn btn-o">Reset Data Default</button>
+    </div>
+    <div class="card mt-4 overflow-x-auto"><table class="w-full text-sm min-w-[760px]">
+      <thead class="text-left" style="background:#E6F4F1"><tr><th class="p-3">Kode</th><th>Tipe</th><th>Lokasi</th><th>Spesifikasi</th><th>Perawatan</th><th>Status</th><th></th></tr></thead>
+      <tbody id="rows"></tbody></table><p id="empty" class="hidden p-6 text-center lead">Tidak ada titik yang cocok. Ubah filter atau tambahkan titik baru di bawah.</p></div>
+
+    <form id="form" class="card p-6 mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <h3 class="font-bold text-lg sm:col-span-2 lg:col-span-3">Tambah titik baru</h3>
+      <label class="text-sm font-semibold">Tipe<select name="type"><option value="green">Penghijauan / Green Belt</option><option value="lrb">Biopori / LRB</option></select></label>
+      <label class="text-sm font-semibold">Nama titik<input name="name" required maxlength="60" placeholder="Mis. Pohon peneduh pos satpam"></label>
+      <label class="text-sm font-semibold">Lokasi<input name="loc" required maxlength="80" placeholder="Mis. Sisi timur area parkir"></label>
+      <label class="text-sm font-semibold">Spesifikasi<input name="spec" required maxlength="80" placeholder="Mis. Ø15 cm, kedalaman 90 cm"></label>
+      <label class="text-sm font-semibold">Jadwal perawatan<input name="sched" required maxlength="40" placeholder="Mis. Setiap Senin"></label>
+      <label class="text-sm font-semibold">Jumlah relawan<input name="ppl" type="number" min="0" max="500" value="5" required></label>
+      <div class="sm:col-span-2 lg:col-span-3"><button class="btn btn-p" type="submit">Simpan titik</button> <span id="msg" class="text-sm ml-2" style="color:var(--leaf)" role="status"></span></div>
+    </form>
+  </div>
+</section>
+
+<!-- GALERI -->
+<section id="galeri" class="sec">
+  <h2>Galeri dokumentasi lapangan</h2>
+  <p class="lead mt-3">Kunjungan ke PT Yoshino Indonesia dan aksi penanaman pohon bersama perwakilan perusahaan. Klik foto untuk memperbesar.</p>
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-8" id="gal"></div>
+</section>
+
+<!-- TIM -->
+<section id="tim" style="background:var(--mint)">
+  <div class="sec">
+    <h2>Tim Penyusun Program EGI</h2>
+    <p class="lead mt-3">Kelas 44.5B.24 — Program Studi Ilmu Komunikasi, Universitas Bina Sarana Informatika (UBSI), Tahun 2026.</p>
+    <ul id="team" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-8"></ul>
+  </div>
+</section>
+</main>
+
+<footer class="grad text-white">
+  <div class="max-w-[1120px] mx-auto px-5 py-10 text-sm">
+    <p class="font-extrabold text-lg">EGI — Eco Green Industrial</p>
+    <p class="text-teal-100 mt-1">Smart Work, Green Environment (Engineering Nature)</p>
+    <p class="text-teal-100 mt-4">© 2026 Kelas 44.5B.24, Ilmu Komunikasi, Universitas Bina Sarana Informatika. Data tracker bersifat dummy untuk demonstrasi.</p>
+  </div>
+</footer>
+
+<div id="lb" class="hidden fixed inset-0 z-50 bg-black/85 items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
+  <button id="lbx" class="absolute top-4 right-4 btn bg-white" style="color:var(--deep)">Tutup</button>
+  <figure class="max-w-4xl w-full"><img id="lbi" alt="" class="max-h-[80vh] mx-auto rounded-lg"><figcaption id="lbc" class="text-white text-center mt-3 text-sm"></figcaption></figure>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+// ---- Galeri ----
+const G=[
+ ['./assets/yoshino-kunjungan-1.jpg','Kunjungan tim UBSI di lobi PT Yoshino Indonesia'],
+ ['./assets/yoshino-penanaman-1.jpg','Penanaman pohon bersama tim dan perwakilan perusahaan'],
+ ['./assets/yoshino-penanaman-2.jpg','Dokumentasi lapangan penanaman pohon'],
+ ['./assets/yoshino-kunjungan-2.jpg','Dokumentasi kunjungan di PT Yoshino Indonesia']];
+$('#gal').innerHTML=G.map((g,i)=>`<button class="card overflow-hidden aspect-[4/3] p-0 text-left" data-i="${i}" aria-label="${g[1]}"><img src="${g[0]}" alt="${g[1]}" loading="lazy" class="w-full h-full object-cover" onerror="this.outerHTML='<div class=ph>${g[1]}<br>(${g[0]})</div>'"></button>`).join('');
+const lb=$('#lb');
+$('#gal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=G[b.dataset.i];$('#lbi').src=g[0];$('#lbi').alt=g[1];$('#lbc').textContent=g[1];lb.classList.remove('hidden');lb.classList.add('flex');$('#lbx').focus()});
+const closeLb=()=>{lb.classList.add('hidden');lb.classList.remove('flex')};
+$('#lbx').onclick=closeLb;lb.onclick=e=>{if(e.target===lb)closeLb()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+// ---- Tim ----
+const T=['Muhammad Ubaidillah Yusuf','Bianka Naila','Wibi Asa Pratiwi','Delia Rahmawati','Imam Azis NB','Berliana Putri Avino','Alycia Virginia H','Annida N','Febira Khoerunnisa','Alifah Adawiyyah','Muhammad Rizky Saputra','Riyan Peter Hidayat Putra','Angga Surya Saputra Sinaga','Lina','Eji Gunawan','Rissa Aulia Rahma'];
+$('#team').innerHTML=T.map(n=>`<li class="card p-4 flex items-center gap-3"><span class="grad text-white rounded-full h-10 w-10 flex items-center justify-center font-bold shrink-0">${n[0]}</span><span class="font-semibold text-sm">${n}</span></li>`).join('');
+// ---- Tracker ----
+const KEY='egi-tracker-v1',ST=['Terawat','Perlu Perawatan','Baru Ditanam'],CL={'Terawat':'s-ok','Perlu Perawatan':'s-warn','Baru Ditanam':'s-new'};
+const DEF=[
+ {code:'GB-001',type:'green',name:'Trembesi peneduh pagar utara',loc:'Pagar utara PT Yoshino Indonesia, GIIC Cikarang',spec:'Pohon pelindung, tinggi ±3 m',sched:'Setiap Senin',status:'Terawat',ppl:8,vol:0},
+ {code:'GB-002',type:'green',name:'Mangga area lahan kosong timur',loc:'Lahan terbuka sisi timur pabrik',spec:'Pohon peneduh, bibit ±1,5 m',sched:'Dua kali seminggu',status:'Baru Ditanam',ppl:9,vol:0},
+ {code:'GB-003',type:'green',name:'Green belt jalur truk',loc:'Sepanjang jalur truk bagian belakang pabrik',spec:'Deretan pohon peredam debu dan bising',sched:'Setiap Senin',status:'Perlu Perawatan',ppl:6,vol:0},
+ {code:'LRB-001',type:'lrb',name:'Biopori taman lobi',loc:'Taman depan lobi utama',spec:'LRB Ø15 cm, kedalaman 90 cm',sched:'Isi ulang tiap 2 minggu',status:'Terawat',ppl:5,vol:15.9},
+ {code:'LRB-002',type:'lrb',name:'Biopori sisi parkir motor',loc:'Tepi area parkir karyawan',spec:'LRB Ø15 cm, kedalaman 90 cm',sched:'Isi ulang tiap 2 minggu',status:'Terawat',ppl:4,vol:15.9},
+ {code:'LRB-003',type:'lrb',name:'Biopori dekat gutter produksi',loc:'Sisi gudang bahan baku',spec:'LRB Ø20 cm, kedalaman 100 cm',sched:'Setiap Senin',status:'Perlu Perawatan',ppl:3,vol:31.4},
+ {code:'LRB-004',type:'lrb',name:'Biopori lahan hijau barat',loc:'Lahan hijau sisi barat pabrik',spec:'LRB Ø15 cm, kedalaman 90 cm',sched:'Isi ulang tiap 2 minggu',status:'Baru Ditanam',ppl:5,vol:15.9}];
+let D;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){D=null}
+if(!Array.isArray(D))D=JSON.parse(JSON.stringify(DEF));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(){
+ const act=D.filter(d=>d.status==='Terawat').length,vol=D.reduce((a,d)=>a+(+d.vol||0),0),ppl=D.reduce((a,d)=>a+(+d.ppl||0),0),part=Math.min(100,Math.round(ppl/120*100));
+ $('#heroTotal').textContent=D.length;
+ $('#kpi').innerHTML=[['Total titik terpantau',D.length,'titik'],['Titik aktif / terawat',act,'dari '+D.length+' titik'],['Estimasi kapasitas tampung biopori',vol.toFixed(1),'liter per pengisian'],['Tingkat partisipasi',part+'%',ppl+' dari target 120 relawan']].map(k=>`<div class="card p-5"><div class="text-3xl font-extrabold" style="color:var(--deep)">${k[1]}</div><div class="font-semibold text-sm mt-1">${k[0]}</div><div class="text-xs lead">${k[2]}</div></div>`).join('');
+ const t=$('#fType').value,q=$('#fSearch').value.toLowerCase();
+ const L=D.filter(d=>(t==='all'||d.type===t)&&(d.name+' '+d.loc).toLowerCase().includes(q));
+ $('#empty').classList.toggle('hidden',L.length>0);
+ $('#rows').innerHTML=L.map(d=>`<tr class="border-t" style="border-color:var(--line)"><td class="p-3 font-bold">${esc(d.code)}</td><td>${d.type==='green'?'Green Belt':'Biopori'}</td><td><b>${esc(d.name)}</b><br><span class="lead text-xs">${esc(d.loc)}</span></td><td>${esc(d.spec)}</td><td>${esc(d.sched)}</td><td><button class="badge ${CL[d.status]}" data-a="st" data-c="${esc(d.code)}" title="Klik untuk ubah status">${d.status}</button></td><td><button class="text-red-700 font-semibold text-xs pr-3" data-a="del" data-c="${esc(d.code)}">Hapus</button></td></tr>`).join('');
+}
+$('#rows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=D.findIndex(d=>d.code===b.dataset.c);if(i<0)return;
+ if(b.dataset.a==='st')D[i].status=ST[(ST.indexOf(D[i].status)+1)%ST.length];
+ else if(confirm('Hapus titik '+D[i].code+'?'))D.splice(i,1);
+ save();render()});
+$('#fType').onchange=$('#fSearch').oninput=render;
+$('#reset').onclick=()=>{if(confirm('Kembalikan data ke kondisi awal? Data yang Anda tambahkan akan hilang.')){D=JSON.parse(JSON.stringify(DEF));save();render()}};
+$('#form').addEventListener('submit',e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+ const n=D.filter(d=>d.type===f.type).length+1,pre=f.type==='lrb'?'LRB':'GB';let code,k=n;do{code=pre+'-'+String(k++).padStart(3,'0')}while(D.some(d=>d.code===code));
+ const m=f.spec.match(/[Øø]\s*(\d+)[^\d]+(\d+)/),vol=f.type==='lrb'&&m?Math.round(Math.PI*Math.pow(m[1]/2,2)*m[2]/100)/10:0;
+ D.unshift({code,type:f.type,name:f.name,loc:f.loc,spec:f.spec,sched:f.sched,status:'Baru Ditanam',ppl:+f.ppl||0,vol});
+ save();render();e.target.reset();$('#msg').textContent='Titik '+code+' tersimpan.';setTimeout(()=>$('#msg').textContent='',3000)});
+render();
+</script>
+</body>
+</html>
